@@ -119,7 +119,7 @@ test {
 
 	_ = struct {
 		hmUsize: std.StringArrayHashMapUnmanaged(usize),
-		hmStr: std.StringArrayHashMapUnmanaged(String),
+		hmStr: std.StringArrayHashMapUnmanaged([]const u8),
 		hmBool: std.StringArrayHashMapUnmanaged(bool),
 		hmObjA: std.StringArrayHashMapUnmanaged(ObjA),
 		hmByteArr: std.StringArrayHashMapUnmanaged(std.ArrayList(u8)),

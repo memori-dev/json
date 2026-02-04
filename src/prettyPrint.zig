@@ -1,5 +1,5 @@
 const std = @import("std");
-const json = @import("parse.zig");
+const json = @import("./parse/parse.zig");
 
 fn writeDepth(writer: *std.Io.Writer, depth: usize) !void {
 	for (0..depth) |_| _ = try writer.write("   ");

@@ -97,7 +97,9 @@ pub fn parseArray(comptime T: type, arr: std.builtin.Type.Array, reader: *std.Io
 		}
 
 		// set sentinel if exists
-		if (n < chars.len and arr.sentinel_ptr) |sentinel| { out[n] = @as(*const u8, @ptrCast(sentinel)).*; }
+		if (n < chars.len) if (arr.sentinel_ptr) |sentinel| {
+			out[n] = @as(*const u8, @ptrCast(sentinel)).*;
+		};
 
 		return out;
 	}
